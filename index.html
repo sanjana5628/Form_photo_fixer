@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Photo Fixer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>📸 Form Photo Fixer</h1>
+        <p>Resize, crop and compress photos for application forms.</p>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>Upload Your Photo</h2>
+            <input type="file" id="photoInput" accept="image/*">
+
+            <div class="preview-container photo-guide-container">
+                <img id="photoPreview" alt="Photo Preview">
+                <div id="photoGuide" class="photo-guide"></div>
+            </div>
+        </section>
+
+
+<section class="card">
+    <h2>Upload Your Signature</h2>
+
+    <input type="file" id="signatureInput" accept="image/*">
+
+    <div class="preview-container">
+        <img id="signaturePreview" alt="Signature Preview">
+    </div>
+
+    <h3>Signature Settings</h3>
+
+    <label for="signatureWidth">Width (px)</label>
+    <input type="number" id="signatureWidth" value="300">
+
+    <label for="signatureHeight">Height (px)</label>
+    <input type="number" id="signatureHeight" value="120">
+
+    <label for="signatureSize">Maximum Size (KB)</label>
+    <input type="number" id="signatureSize" value="20">
+
+    <button id="processSignatureBtn">Resize Signature</button>
+
+    <canvas id="signatureCanvas"></canvas>
+
+    <p id="signatureInfo">Your resized signature will appear here.</p>
+
+    <button id="downloadSignatureBtn">Download Signature</button>
+</section>
+      
+
+        
+        <section class="card">
+            <h2>Form Presets</h2>
+
+            <select id="presetSelect">
+                <option value="">-- Select a preset --</option>
+
+                <option value="passport">Passport Photo</option>
+                <option value="smallPhoto">Small Application Photo</option>
+                <option value="signature">Signature</option>
+            </select>
+
+            <button id="applyPresetBtn">Apply Preset</button>
+
+             
+            <hr>
+
+                <h3>Save Your Custom Preset</h3>
+
+                <label for="customPresetName">Preset Name</label>
+                <input type="text" id="customPresetName" placeholder="Example: My College Form">
+
+                <button id="saveCustomPresetBtn">Save Custom Preset</button>
+
+                <button id="loadCustomPresetBtn">Load Custom Preset</button>
+
+        </section>
+
+
+        <section class="card">
+            <h2>Custom Image Settings</h2>
+
+            <label for="widthInput">Width (px)</label>
+            <input type="number" id="widthInput" placeholder="Enter width">
+
+            <label for="heightInput">Height (px)</label>
+            <input type="number" id="heightInput" placeholder="Enter height">
+
+            <label for="sizeInput">Maximum File Size (KB)</label>
+            <input type="number" id="sizeInput" placeholder="Enter size in KB">
+
+            <button id="resizeBtn">Resize & Compress</button>
+        </section>
+
+        <section class="card">
+            <h2>Result</h2>
+            <canvas id="resultCanvas"></canvas>
+
+            <p id="resultInfo">Your processed image will appear here.</p>
+
+            <button id="downloadBtn">Download Image</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Form Photo Fixer | Offline Image Processing Tool</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
